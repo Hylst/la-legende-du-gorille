@@ -558,7 +558,7 @@ const App: React.FC = () => {
   const cycle = Math.floor((level - 1) / 10);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-950 via-slate-900 to-indigo-950 text-white flex flex-col items-center justify-between p-3 select-none font-sans">
+    <div role="main" className="min-h-screen bg-gradient-to-br from-gray-950 via-slate-900 to-indigo-950 text-white flex flex-col items-center justify-between p-3 select-none font-sans">
       <header className="w-full max-w-4xl flex flex-wrap items-center justify-between bg-black/60 backdrop-blur-md border-b-2 border-red-600/80 px-4 py-2 rounded-t-2xl shadow-xl mb-1">
         <div className="flex items-center space-x-3">
           <span className="text-2xl animate-pulse">🦍</span>
@@ -598,7 +598,7 @@ const App: React.FC = () => {
               <h4 className="text-yellow-400 font-bold uppercase tracking-wider text-center border-b border-red-500/40 pb-2 mb-3">📜 Instructions</h4>
               <p className="flex items-center gap-2 text-sm"><span className="p-1 bg-red-600 rounded text-white font-mono font-bold text-[10px]">ZQSD/Flèches</span><span>Se déplacer</span></p>
               <p className="flex items-center gap-2 text-sm"><span className="p-1 bg-blue-600 rounded text-white font-mono font-bold text-[10px]">Z/Flèche Haut</span><span>Grimper aux échelles</span></p>
-              <p className="flex items-center gap-2 text-sm"><span className="p-1 bg-green-600 rounded text-white font-mono font-bold text-[10px]">ESPACE</span><span>Sauter par-dessus les tonneaux</span></p>
+              <p className="flex items-center gap-2 text-sm"><span className="p-1 bg-green-700 rounded text-white font-mono font-bold text-[10px]">ESPACE</span><span>Sauter par-dessus les tonneaux</span></p>
               <p className="flex items-center gap-2 text-sm"><span className="text-xl">🔨</span><span>Marteau = invincibilité temporaire</span></p>
               <p className="flex items-center gap-2 text-sm font-semibold text-pink-400"><span className="text-xl">👸</span><span>Sauvez la Princesse Pauline !</span></p>
             </div>
