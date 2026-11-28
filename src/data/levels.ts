@@ -552,7 +552,7 @@ export function getStageLayout(level: number): StageLayout {
 export const LEVEL_THEMES: Record<number, LevelTheme> = {
   1: {
     name: 'Le Chantier Classique',
-    subtitle: 'La construction de base — Apprenez les règles !',
+    subtitle: 'La construction de base : Apprenez les règles !',
     girderColor1: '#e94560',
     girderColor2: '#8b0000',
     edgeColor: '#ff6b6b',
@@ -565,7 +565,7 @@ export const LEVEL_THEMES: Record<number, LevelTheme> = {
   },
   2: {
     name: 'La Tour en Zigzag',
-    subtitle: 'Plateformes fracturées — Les flammes arrivent !',
+    subtitle: 'Plateformes fracturées : Les flammes arrivent !',
     girderColor1: '#00d2ff',
     girderColor2: '#3a7bd5',
     edgeColor: '#00ffff',
@@ -578,7 +578,7 @@ export const LEVEL_THEMES: Record<number, LevelTheme> = {
   },
   3: {
     name: 'Le Labyrinthe',
-    subtitle: 'Tonneaux de feu en approche — Restez vigilant !',
+    subtitle: 'Tonneaux de feu en approche : Restez vigilant !',
     girderColor1: '#ff416c',
     girderColor2: '#ff4b2b',
     edgeColor: '#ff9068',
@@ -591,7 +591,7 @@ export const LEVEL_THEMES: Record<number, LevelTheme> = {
   },
   4: {
     name: 'Les Cimes Escarpées',
-    subtitle: 'La montagne est votre ennemi — Escaladez prudemment.',
+    subtitle: 'La montagne est votre ennemi : Escaladez prudemment.',
     girderColor1: '#00b09b',
     girderColor2: '#96c93d',
     edgeColor: '#a8ff78',
@@ -604,7 +604,7 @@ export const LEVEL_THEMES: Record<number, LevelTheme> = {
   },
   5: {
     name: "L'Usine Infernale",
-    subtitle: 'Tonneaux en acier — Le marteau ne fait pas tout !',
+    subtitle: 'Tonneaux en acier : Le marteau ne fait pas tout !',
     girderColor1: '#f12711',
     girderColor2: '#f5af19',
     edgeColor: '#ffd700',
@@ -617,7 +617,7 @@ export const LEVEL_THEMES: Record<number, LevelTheme> = {
   },
   6: {
     name: 'Le Pont Suspendu',
-    subtitle: 'Passages étroits — Les flammes grimpent aux échelles !',
+    subtitle: 'Passages étroits : Les flammes grimpent aux échelles !',
     girderColor1: '#667db6',
     girderColor2: '#0082c8',
     edgeColor: '#b0f4e6',
@@ -630,7 +630,7 @@ export const LEVEL_THEMES: Record<number, LevelTheme> = {
   },
   7: {
     name: 'La Spirale Mortelle',
-    subtitle: 'Pentes raides — La vitesse augmente drastiquement.',
+    subtitle: 'Pentes raides : La vitesse augmente drastiquement.',
     girderColor1: '#8e2de2',
     girderColor2: '#4a00e0',
     edgeColor: '#da22ff',
@@ -643,7 +643,7 @@ export const LEVEL_THEMES: Record<number, LevelTheme> = {
   },
   8: {
     name: 'Les Plateformes Brisées',
-    subtitle: 'Pièges partout — Trouvez les deux marteaux !',
+    subtitle: 'Pièges partout : Trouvez les deux marteaux !',
     girderColor1: '#e65c00',
     girderColor2: '#f9d423',
     edgeColor: '#ffe259',
@@ -656,7 +656,7 @@ export const LEVEL_THEMES: Record<number, LevelTheme> = {
   },
   9: {
     name: "L'Ascension Finale",
-    subtitle: 'Chaos total — Gardez votre sang-froid !',
+    subtitle: 'Chaos total : Gardez votre sang-froid !',
     girderColor1: '#c31432',
     girderColor2: '#240b36',
     edgeColor: '#ff4444',

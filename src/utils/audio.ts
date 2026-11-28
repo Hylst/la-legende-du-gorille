@@ -311,7 +311,7 @@ class RetroAudioEngine {
     }
   }
 
-  // Chiptune background music loop — accepts dynamic tempo per level
+  // Chiptune background music loop - accepts dynamic tempo per level
   public startBgm(tempo: number = 130, danger: number = 0) {
     this.isPlayingBgm = true;
     this.currentTempo = tempo;

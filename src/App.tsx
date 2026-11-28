@@ -592,7 +592,7 @@ const App: React.FC = () => {
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/90 to-black/80 flex flex-col items-center justify-center p-6 backdrop-blur-sm">
             <span className="text-6xl mb-4 animate-bounce">🦍</span>
             <h2 className="text-4xl sm:text-5xl font-black text-yellow-400 tracking-wider drop-shadow-[0_4px_8px_rgba(255,150,0,0.6)]">LE GORILLE</h2>
-            <h3 className="text-xl sm:text-2xl font-extrabold text-red-500 tracking-widest mt-1 mb-6">ÉDITION LÉGENDE — 10 NIVEAUX</h3>
+            <h3 className="text-xl sm:text-2xl font-extrabold text-red-500 tracking-widest mt-1 mb-6">ÉDITION LÉGENDE : 10 NIVEAUX</h3>
 
             <div className="max-w-md bg-red-950/40 border-2 border-red-500/40 rounded-2xl p-5 mb-6 text-left space-y-2 shadow-2xl backdrop-blur-md">
               <h4 className="text-yellow-400 font-bold uppercase tracking-wider text-center border-b border-red-500/40 pb-2 mb-3">📜 Instructions</h4>
@@ -613,7 +613,7 @@ const App: React.FC = () => {
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/95 to-black/85 flex flex-col items-center justify-center p-8 backdrop-blur-sm">
             <div className="text-6xl mb-4">{cycle > 0 ? '🔥' : '🦍'}</div>
             <h2 className="text-3xl sm:text-5xl font-black text-yellow-400 mb-1">NIVEAU {level}</h2>
-            {cycle > 0 && <p className="text-lg font-bold text-red-400 mb-1">★ CYCLE {cycle + 1} — DIFFICULTÉ EXTRÊME ★</p>}
+            {cycle > 0 && <p className="text-lg font-bold text-red-400 mb-1">★ CYCLE {cycle + 1} : DIFFICULTÉ EXTRÊME ★</p>}
             <h3 className="text-xl sm:text-2xl font-bold mb-3" style={{ color: theme.edgeColor }}>{theme.name}</h3>
             <p className="text-base text-gray-300 mb-6 max-w-md text-center italic">{theme.subtitle}</p>
 
