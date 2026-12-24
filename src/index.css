@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+@media (hover: hover) and (pointer: fine) {
+  .touch-only {
+    display: none !important;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .keyboard-only {
+    display: none !important;
+  }
+}
+
 @font-face {
   font-family: 'Press Start 2P';
   font-style: normal;

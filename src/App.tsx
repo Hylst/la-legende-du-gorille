@@ -558,125 +558,171 @@ const App: React.FC = () => {
   const cycle = Math.floor((level - 1) / 10);
 
   return (
-    <div role="main" className="min-h-screen bg-gradient-to-br from-gray-950 via-slate-900 to-indigo-950 text-white flex flex-col items-center justify-between p-3 select-none font-sans">
-      <header className="w-full max-w-4xl flex flex-wrap items-center justify-between bg-black/60 backdrop-blur-md border-b-2 border-red-600/80 px-4 py-2 rounded-t-2xl shadow-xl mb-1">
-        <div className="flex items-center space-x-3">
-          <span className="text-2xl animate-pulse">🦍</span>
-          <div>
-            <h1 className="text-xl md:text-2xl font-black tracking-wider bg-gradient-to-r from-red-500 via-yellow-400 to-amber-500 bg-clip-text text-transparent">LA LÉGENDE DU GORILLE</h1>
-            <div className="flex items-center space-x-2 text-xs text-red-400 font-semibold tracking-wide"><User className="w-3 h-3 text-yellow-400" /><span>Créateur : Geoffroy Streit (Hylst)</span></div>
+    <div role="main" className="flex h-dvh min-h-0 flex-col items-center justify-between overflow-hidden bg-gradient-to-br from-gray-950 via-slate-900 to-indigo-950 p-2 text-white select-none font-sans sm:p-3">
+      <header className="w-full max-w-4xl shrink-0 flex flex-wrap items-center justify-between gap-1 bg-black/60 backdrop-blur-md border-b-2 border-red-600/80 px-3 py-1.5 rounded-t-2xl shadow-xl sm:px-4 sm:py-2">
+        <div className="flex items-center space-x-2 sm:space-x-3">
+          <span className="text-xl sm:text-2xl animate-pulse">🦍</span>
+          <div className="min-w-0">
+            <h1 className="text-base leading-tight sm:text-xl md:text-2xl font-black tracking-wider bg-gradient-to-r from-red-500 via-yellow-400 to-amber-500 bg-clip-text text-transparent">LA LÉGENDE DU GORILLE</h1>
+            <div className="flex items-center space-x-1.5 text-[10px] sm:text-xs text-red-400 font-semibold tracking-wide"><User className="w-3 h-3 text-yellow-400" /><span>Créateur : Geoffroy Streit (Hylst)</span></div>
           </div>
         </div>
-        <div className="flex items-center space-x-5 mt-1 sm:mt-0">
-          <div className="flex flex-col items-end"><span className="text-[10px] uppercase text-gray-400 font-bold">Niveau</span><span className="text-lg font-mono font-bold text-cyan-400">{level}</span></div>
-          <div className="flex flex-col items-end"><span className="text-[10px] uppercase text-gray-400 font-bold">Score</span><span className="text-lg font-mono font-bold text-yellow-400">{score}</span></div>
-          <div className="flex flex-col items-end"><span className="text-[10px] uppercase text-gray-400 font-bold flex items-center gap-0.5"><Trophy className="w-3 h-3 text-amber-500" />Record</span><span className="text-lg font-mono font-bold text-amber-500">{highScore}</span></div>
-          <div className="flex flex-col items-end"><span className="text-[10px] uppercase text-gray-400 font-bold">Vies</span><div className="flex space-x-0.5 mt-0.5">{[...Array(5)].map((_, i) => (<span key={i} className={`text-base ${i < lives ? 'text-red-500 animate-pulse' : 'text-gray-700 opacity-40'}`}>❤️</span>))}</div></div>
+        <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2">
+          <div className="flex items-center space-x-3 sm:space-x-5">
+            <div className="flex flex-col items-end"><span className="text-[9px] sm:text-[10px] uppercase text-gray-400 font-bold">Niveau</span><span className="text-sm sm:text-lg font-mono font-bold text-cyan-400">{level}</span></div>
+            <div className="flex flex-col items-end"><span className="text-[9px] sm:text-[10px] uppercase text-gray-400 font-bold">Score</span><span className="text-sm sm:text-lg font-mono font-bold text-yellow-400">{score}</span></div>
+            <div className="flex flex-col items-end"><span className="text-[9px] sm:text-[10px] uppercase text-gray-400 font-bold flex items-center gap-0.5"><Trophy className="w-3 h-3 text-amber-500" />Record</span><span className="text-sm sm:text-lg font-mono font-bold text-amber-500">{highScore}</span></div>
+            <div className="flex flex-col items-end"><span className="text-[9px] sm:text-[10px] uppercase text-gray-400 font-bold">Vies</span><div className="flex space-x-0.5 mt-0.5">{[...Array(5)].map((_, i) => (<span key={i} className={`text-sm sm:text-base ${i < lives ? 'text-red-500 animate-pulse' : 'text-gray-700 opacity-40'}`}>❤️</span>))}</div></div>
+          </div>
+          <div className="flex items-center gap-1" data-game-control="true">
+            <button
+              type="button"
+              onClick={() => setIsMusicMuted(!isMusicMuted)}
+              aria-label={isMusicMuted ? 'Activer la musique' : 'Couper la musique'}
+              title={isMusicMuted ? 'Activer la musique' : 'Couper la musique'}
+              className={`inline-flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-md ${isMusicMuted ? 'bg-red-500/20 text-red-400 border-red-500/40' : 'bg-green-500/20 text-green-400 border-green-500/40'}`}
+            >
+              {isMusicMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsSfxMuted(!isSfxMuted)}
+              aria-label={isSfxMuted ? 'Activer les effets' : 'Couper les effets'}
+              title={isSfxMuted ? 'Activer les effets' : 'Couper les effets'}
+              className={`inline-flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-md text-[10px] font-bold ${isSfxMuted ? 'bg-red-500/20 text-red-400 border-red-500/40' : 'bg-blue-500/20 text-blue-400 border-blue-500/40'}`}
+            >
+              {isSfxMuted ? <VolumeX className="w-4 h-4" /> : 'SFX'}
+            </button>
+            {gameState === 'playing' && (
+              <button
+                type="button"
+                onClick={() => setIsPaused(!isPaused)}
+                aria-label={isPaused ? 'Reprendre' : 'Mettre en pause'}
+                title={isPaused ? 'Reprendre' : 'Mettre en pause'}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-yellow-500/40 bg-yellow-500/20 text-xs font-bold uppercase text-yellow-400 backdrop-blur-md"
+              >
+                {isPaused ? '▶' : '❚❚'}
+              </button>
+            )}
+          </div>
         </div>
       </header>
 
-      <div className="relative w-full max-w-4xl flex flex-col items-center border-4 border-red-600 rounded-2xl shadow-[0_0_40px_rgba(220,38,38,0.3)] bg-black overflow-hidden">
-        <canvas ref={canvasRef} width={CW} height={CH} className="w-full h-auto aspect-[4/3]" />
-
-        <div className="absolute top-3 right-3 flex items-center space-x-1.5">
-          <button onClick={() => setIsMusicMuted(!isMusicMuted)} className={`px-2 py-1 rounded-full backdrop-blur-md border flex items-center gap-1 text-[10px] font-bold ${isMusicMuted ? 'bg-red-500/20 text-red-400 border-red-500/40' : 'bg-green-500/20 text-green-400 border-green-500/40'}`}>
-            {isMusicMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}<span>Musique</span>
-          </button>
-          <button onClick={() => setIsSfxMuted(!isSfxMuted)} className={`px-2 py-1 rounded-full backdrop-blur-md border flex items-center gap-1 text-[10px] font-bold ${isSfxMuted ? 'bg-red-500/20 text-red-400 border-red-500/40' : 'bg-blue-500/20 text-blue-400 border-blue-500/40'}`}>
-            {isSfxMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}<span>SFX</span>
-          </button>
-          {gameState === 'playing' && <button onClick={() => setIsPaused(!isPaused)} className="px-2 py-1 bg-yellow-500/20 text-yellow-400 border border-yellow-500/40 rounded-full font-bold text-[10px] uppercase backdrop-blur-md">{isPaused ? '▶ Reprendre' : '❚❚ Pause'}</button>}
-        </div>
+      <div className="flex min-h-0 w-full max-w-4xl flex-1 items-center justify-center py-1">
+        <div
+          className="relative flex max-w-full flex-col items-center overflow-hidden rounded-2xl border-4 border-red-600 bg-black shadow-[0_0_40px_rgba(220,38,38,0.3)]"
+          style={{ width: 'min(100%, calc((100dvh - 15rem) * 4 / 3))' }}
+        >
+        <canvas ref={canvasRef} width={CW} height={CH} className="block w-full h-auto aspect-[4/3]" />
 
         {gameState === 'start' && (
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/90 to-black/80 flex flex-col items-center justify-center p-6 backdrop-blur-sm">
-            <span className="text-6xl mb-4 animate-bounce">🦍</span>
-            <h2 className="text-4xl sm:text-5xl font-black text-yellow-400 tracking-wider drop-shadow-[0_4px_8px_rgba(255,150,0,0.6)]">LE GORILLE</h2>
-            <h3 className="text-xl sm:text-2xl font-extrabold text-red-500 tracking-widest mt-1 mb-6">ÉDITION LÉGENDE : 10 NIVEAUX</h3>
+          <div className="fixed inset-0 z-40 overflow-y-auto bg-black/85 p-3 backdrop-blur-sm" style={{ touchAction: 'pan-y' }}>
+            <div className="flex min-h-full items-center justify-center">
+              <div className="flex w-full max-w-md flex-col items-center rounded-2xl border-2 border-red-600/50 bg-gradient-to-b from-red-950/60 to-black/90 px-4 py-5 text-center shadow-2xl sm:px-6 sm:py-6">
+                <span className="mb-2 text-4xl animate-bounce sm:mb-4 sm:text-6xl">🦍</span>
+                <h2 className="text-3xl sm:text-5xl font-black text-yellow-400 tracking-wider drop-shadow-[0_4px_8px_rgba(255,150,0,0.6)]">LE GORILLE</h2>
+                <h3 className="mt-1 mb-4 text-base sm:mb-6 sm:text-2xl font-extrabold text-red-500 tracking-widest">ÉDITION LÉGENDE : 10 NIVEAUX</h3>
 
-            <div className="max-w-md bg-red-950/40 border-2 border-red-500/40 rounded-2xl p-5 mb-6 text-left space-y-2 shadow-2xl backdrop-blur-md">
-              <h4 className="text-yellow-400 font-bold uppercase tracking-wider text-center border-b border-red-500/40 pb-2 mb-3">📜 Instructions</h4>
-              <p className="flex items-center gap-2 text-sm"><span className="p-1 bg-red-600 rounded text-white font-mono font-bold text-[10px]">ZQSD/Flèches</span><span>Se déplacer</span></p>
-              <p className="flex items-center gap-2 text-sm"><span className="p-1 bg-blue-600 rounded text-white font-mono font-bold text-[10px]">Z/Flèche Haut</span><span>Grimper aux échelles</span></p>
-              <p className="flex items-center gap-2 text-sm"><span className="p-1 bg-green-700 rounded text-white font-mono font-bold text-[10px]">ESPACE</span><span>Sauter par-dessus les tonneaux</span></p>
-              <p className="flex items-center gap-2 text-sm"><span className="text-xl">🔨</span><span>Marteau = invincibilité temporaire</span></p>
-              <p className="flex items-center gap-2 text-sm font-semibold text-pink-400"><span className="text-xl">👸</span><span>Sauvez la Princesse Pauline !</span></p>
+                <div className="mb-4 w-full space-y-2 rounded-2xl border-2 border-red-500/40 bg-red-950/40 p-3 text-left text-sm shadow-2xl backdrop-blur-md sm:mb-6 sm:p-5">
+                  <h4 className="mb-2 border-b border-red-500/40 pb-2 text-center font-bold uppercase tracking-wider text-yellow-400">📜 Instructions</h4>
+                  <p className="keyboard-only flex items-center gap-2 text-sm"><span className="p-1 bg-red-600 rounded text-white font-mono font-bold text-[10px]">ZQSD/Flèches</span><span>Se déplacer</span></p>
+                  <p className="keyboard-only flex items-center gap-2 text-sm"><span className="p-1 bg-blue-600 rounded text-white font-mono font-bold text-[10px]">Z/Flèche Haut</span><span>Grimper aux échelles</span></p>
+                  <p className="keyboard-only flex items-center gap-2 text-sm"><span className="p-1 bg-green-700 rounded text-white font-mono font-bold text-[10px]">ESPACE</span><span>Sauter par-dessus les tonneaux</span></p>
+                  <p className="touch-only flex items-center gap-2 text-sm"><span className="p-1 bg-slate-700 rounded text-white font-bold text-[10px]">Pavé tactile</span><span>Se déplacer et grimper aux échelles</span></p>
+                  <p className="touch-only flex items-center gap-2 text-sm"><span className="p-1 bg-red-600 rounded text-white font-bold text-[10px]">Saut</span><span>Sauter par-dessus les tonneaux</span></p>
+                  <p className="flex items-center gap-2 text-sm"><span className="text-xl">🔨</span><span>Marteau = invincibilité temporaire</span></p>
+                  <p className="flex items-center gap-2 text-sm font-semibold text-pink-400"><span className="text-xl">👸</span><span>Sauvez la Princesse Pauline !</span></p>
+                </div>
+
+                <button onClick={startGame} className="min-h-[44px] rounded-xl bg-gradient-to-r from-red-600 via-red-500 to-amber-600 px-6 py-3 text-lg font-black tracking-widest text-white shadow-[0_0_30px_rgba(239,68,68,0.6)] transition-all hover:from-red-500 hover:to-amber-500 sm:px-8 sm:py-4 sm:text-xl">
+                  <span className="flex items-center gap-3"><Play className="w-6 h-6 fill-current animate-pulse" />LANCER LA PARTIE</span>
+                </button>
+              </div>
             </div>
-
-            <button onClick={startGame} className="px-8 py-4 bg-gradient-to-r from-red-600 via-red-500 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-black text-xl tracking-widest rounded-xl shadow-[0_0_30px_rgba(239,68,68,0.6)] transform hover:-translate-y-1 transition-all">
-              <span className="flex items-center gap-3"><Play className="w-6 h-6 fill-current animate-pulse" />LANCER LA PARTIE</span>
-            </button>
           </div>
         )}
 
         {gameState === 'briefing' && (
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/95 to-black/85 flex flex-col items-center justify-center p-8 backdrop-blur-sm">
-            <div className="text-6xl mb-4">{cycle > 0 ? '🔥' : '🦍'}</div>
-            <h2 className="text-3xl sm:text-5xl font-black text-yellow-400 mb-1">NIVEAU {level}</h2>
-            {cycle > 0 && <p className="text-lg font-bold text-red-400 mb-1">★ CYCLE {cycle + 1} : DIFFICULTÉ EXTRÊME ★</p>}
-            <h3 className="text-xl sm:text-2xl font-bold mb-3" style={{ color: theme.edgeColor }}>{theme.name}</h3>
-            <p className="text-base text-gray-300 mb-6 max-w-md text-center italic">{theme.subtitle}</p>
+          <div className="fixed inset-0 z-40 overflow-y-auto bg-black/90 p-3 backdrop-blur-sm" style={{ touchAction: 'pan-y' }}>
+            <div className="flex min-h-full items-center justify-center">
+              <div className="flex w-full max-w-md flex-col items-center rounded-2xl border-2 border-emerald-600/40 bg-gradient-to-b from-slate-900/95 to-black/95 px-4 py-5 text-center sm:px-6 sm:py-6">
+                <div className="mb-2 text-4xl sm:mb-4 sm:text-6xl">{cycle > 0 ? '🔥' : '🦍'}</div>
+                <h2 className="mb-1 text-3xl sm:text-5xl font-black text-yellow-400">NIVEAU {level}</h2>
+                {cycle > 0 && <p className="mb-1 text-base sm:text-lg font-bold text-red-400">★ CYCLE {cycle + 1} : DIFFICULTÉ EXTRÊME ★</p>}
+                <h3 className="mb-2 text-lg sm:text-2xl font-bold sm:mb-3" style={{ color: theme.edgeColor }}>{theme.name}</h3>
+                <p className="mb-4 max-w-md text-center text-sm italic text-gray-300 sm:mb-6 sm:text-base">{theme.subtitle}</p>
 
-            <div className="bg-slate-900/80 border border-slate-600 rounded-xl p-4 mb-6 max-w-sm w-full space-y-2 text-sm">
-              <h4 className="font-bold text-yellow-400 uppercase text-center text-xs border-b border-slate-600 pb-1 mb-2">Paramètres de difficulté</h4>
-              <div className="flex justify-between"><span className="text-gray-400">Vitesse tonneaux</span><div className="text-right font-mono text-xs text-yellow-400">{diff.barrelBaseSpeed.toFixed(1)}</div></div>
-              <div className="flex justify-between"><span className="text-gray-400">Flammes</span><div className="text-right font-mono text-xs text-orange-400">{diff.fireballMaxOnScreen}</div></div>
-              <div className="flex justify-between"><span className="text-gray-400">Colère du boss</span><div className="text-right font-mono text-xs text-red-400">{(diff.bossAnger * 100).toFixed(0)}%</div></div>
-              <div className="flex justify-between"><span className="text-gray-400">Bonus de complétion</span><div className="text-right font-mono text-xs text-emerald-400">+{diff.completionBonus}</div></div>
+                <div className="mb-4 w-full space-y-2 rounded-xl border border-slate-600 bg-slate-900/80 p-3 text-sm sm:mb-6 sm:p-4">
+                  <h4 className="mb-2 border-b border-slate-600 pb-1 text-center text-xs font-bold uppercase text-yellow-400">Paramètres de difficulté</h4>
+                  <div className="flex justify-between"><span className="text-gray-400">Vitesse tonneaux</span><div className="text-right font-mono text-xs text-yellow-400">{diff.barrelBaseSpeed.toFixed(1)}</div></div>
+                  <div className="flex justify-between"><span className="text-gray-400">Flammes</span><div className="text-right font-mono text-xs text-orange-400">{diff.fireballMaxOnScreen}</div></div>
+                  <div className="flex justify-between"><span className="text-gray-400">Colère du boss</span><div className="text-right font-mono text-xs text-red-400">{(diff.bossAnger * 100).toFixed(0)}%</div></div>
+                  <div className="flex justify-between"><span className="text-gray-400">Bonus de complétion</span><div className="text-right font-mono text-xs text-emerald-400">+{diff.completionBonus}</div></div>
+                </div>
+
+                <button onClick={launchLevel} className="min-h-[44px] rounded-xl bg-gradient-to-r from-green-600 to-emerald-600 px-6 py-3 text-lg font-black tracking-widest text-white shadow-[0_0_25px_rgba(34,197,94,0.5)] transition-all hover:from-green-500 hover:to-emerald-500 sm:px-8 sm:py-4 sm:text-xl">
+                  <span className="flex items-center gap-3"><Play className="w-6 h-6 fill-current" />C'EST PARTI !</span>
+                </button>
+              </div>
             </div>
-
-            <button onClick={launchLevel} className="px-8 py-4 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white font-black text-xl tracking-widest rounded-xl shadow-[0_0_25px_rgba(34,197,94,0.5)] transform hover:-translate-y-1 transition-all">
-              <span className="flex items-center gap-3"><Play className="w-6 h-6 fill-current" />C'EST PARTI !</span>
-            </button>
           </div>
         )}
 
         {gameState === 'won' && (
-          <div className="absolute inset-0 bg-black/85 flex flex-col items-center justify-center p-6 backdrop-blur-md">
-            <span className="text-6xl mb-3 animate-bounce">👑</span>
-            <h2 className="text-4xl sm:text-5xl font-black bg-gradient-to-r from-green-400 to-emerald-500 bg-clip-text text-transparent mb-1">VICTOIRE !</h2>
-            <p className="text-lg font-bold text-pink-400 mb-4">Princesse Pauline sauvée !</p>
+          <div className="fixed inset-0 z-40 overflow-y-auto bg-black/85 p-3 backdrop-blur-md" style={{ touchAction: 'pan-y' }}>
+            <div className="flex min-h-full items-center justify-center">
+              <div className="flex w-full max-w-sm flex-col items-center rounded-2xl border-2 border-emerald-500/40 bg-black/80 px-4 py-5 text-center sm:px-6 sm:py-6">
+                <span className="mb-2 text-4xl animate-bounce sm:mb-3 sm:text-6xl">👑</span>
+                <h2 className="mb-1 bg-gradient-to-r from-green-400 to-emerald-500 bg-clip-text text-3xl font-black text-transparent sm:text-5xl">VICTOIRE !</h2>
+                <p className="mb-3 text-base font-bold text-pink-400 sm:mb-4 sm:text-lg">Princesse Pauline sauvée !</p>
 
-            <div className="bg-emerald-950/50 border-2 border-emerald-500/50 rounded-2xl p-4 mb-5 min-w-[300px] space-y-2">
-              <div className="flex justify-between text-sm"><span className="text-emerald-300">Bonus complétion</span><span className="text-yellow-400 font-bold">+{diff.completionBonus}</span></div>
-              <div className="flex justify-between text-sm"><span className="text-emerald-300">Bonus temps restant</span><span className="text-yellow-400 font-bold">+{timeBonus}</span></div>
-              <div className="flex justify-between text-sm"><span className="text-emerald-300">Tonneaux détruits</span><span className="text-white">{barrelsSmashed}</span></div>
-              <div className="flex justify-between text-sm"><span className="text-emerald-300">Sauts esquivés</span><span className="text-white">{jumpsDodged}</span></div>
-              <div className="border-t border-emerald-500/40 pt-2 mt-2 flex justify-between font-bold text-lg"><span className="text-white">Score total</span><span className="text-yellow-400">{score}</span></div>
-            </div>
+                <div className="mb-4 w-full space-y-2 rounded-2xl border-2 border-emerald-500/50 bg-emerald-950/50 p-3 sm:mb-5 sm:p-4">
+                  <div className="flex justify-between text-sm"><span className="text-emerald-300">Bonus complétion</span><span className="font-bold text-yellow-400">+{diff.completionBonus}</span></div>
+                  <div className="flex justify-between text-sm"><span className="text-emerald-300">Bonus temps restant</span><span className="font-bold text-yellow-400">+{timeBonus}</span></div>
+                  <div className="flex justify-between text-sm"><span className="text-emerald-300">Tonneaux détruits</span><span className="text-white">{barrelsSmashed}</span></div>
+                  <div className="flex justify-between text-sm"><span className="text-emerald-300">Sauts esquivés</span><span className="text-white">{jumpsDodged}</span></div>
+                  <div className="mt-2 flex justify-between border-t border-emerald-500/40 pt-2 text-base font-bold sm:text-lg"><span className="text-white">Score total</span><span className="text-yellow-400">{score}</span></div>
+                </div>
 
-            <div className="flex flex-wrap justify-center gap-3">
-              <button onClick={nextLevel} className="px-6 py-3 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 text-white font-bold text-lg rounded-xl shadow-lg hover:scale-105 transition-all flex items-center gap-2">
-                NIVEAU {level + 1}<ArrowRight className="w-5 h-5" />
-              </button>
-              <button onClick={startGame} className="px-6 py-3 bg-gray-800 hover:bg-gray-700 text-white font-bold text-lg rounded-xl shadow-lg hover:scale-105 transition-all flex items-center gap-2">
-                <RotateCcw className="w-5 h-5" />RECOMMENCER
-              </button>
+                <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
+                  <button onClick={nextLevel} className="min-h-[44px] flex items-center gap-2 rounded-xl bg-gradient-to-r from-green-600 to-emerald-600 px-4 py-3 text-base font-bold text-white shadow-lg transition-all hover:scale-105 hover:from-green-500 sm:px-6 sm:text-lg">
+                    NIVEAU {level + 1}<ArrowRight className="w-5 h-5" />
+                  </button>
+                  <button onClick={startGame} className="min-h-[44px] flex items-center gap-2 rounded-xl bg-gray-800 px-4 py-3 text-base font-bold text-white shadow-lg transition-all hover:scale-105 hover:bg-gray-700 sm:px-6 sm:text-lg">
+                    <RotateCcw className="w-5 h-5" />RECOMMENCER
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         )}
 
         {gameState === 'lost' && (
-          <div className="absolute inset-0 bg-black/90 flex flex-col items-center justify-center p-6 backdrop-blur-md">
-            <span className="text-6xl mb-3">💀</span>
-            <h2 className="text-4xl sm:text-5xl font-black bg-gradient-to-r from-red-500 to-rose-700 bg-clip-text text-transparent mb-1">GAME OVER</h2>
-            <p className="text-lg text-gray-300 mb-5">Le gorille a gagné... cette fois !</p>
+          <div className="fixed inset-0 z-40 overflow-y-auto bg-black/90 p-3 backdrop-blur-md" style={{ touchAction: 'pan-y' }}>
+            <div className="flex min-h-full items-center justify-center">
+              <div className="flex w-full max-w-sm flex-col items-center rounded-2xl border-2 border-red-500/40 bg-black/80 px-4 py-5 text-center sm:px-6 sm:py-6">
+                <span className="mb-2 text-4xl sm:mb-3 sm:text-6xl">💀</span>
+                <h2 className="mb-1 bg-gradient-to-r from-red-500 to-rose-700 bg-clip-text text-3xl font-black text-transparent sm:text-5xl">GAME OVER</h2>
+                <p className="mb-3 text-base text-gray-300 sm:mb-5 sm:text-lg">Le gorille a gagné... cette fois !</p>
 
-            <div className="bg-red-950/50 border-2 border-red-500/50 rounded-2xl p-4 mb-5 min-w-[280px] space-y-2">
-              <div className="flex justify-between text-sm"><span className="text-red-300">Niveau atteint</span><span className="text-white font-bold">{level}</span></div>
-              <div className="flex justify-between text-sm"><span className="text-red-300">Tonneaux détruits</span><span className="text-white">{barrelsSmashed}</span></div>
-              <div className="flex justify-between text-sm"><span className="text-red-300">Sauts esquivés</span><span className="text-white">{jumpsDodged}</span></div>
-              <div className="border-t border-red-500/40 pt-2 mt-2 flex justify-between font-bold text-lg"><span className="text-white">Score final</span><span className="text-yellow-400">{score}</span></div>
+                <div className="mb-4 w-full space-y-2 rounded-2xl border-2 border-red-500/50 bg-red-950/50 p-3 sm:mb-5 sm:p-4">
+                  <div className="flex justify-between text-sm"><span className="text-red-300">Niveau atteint</span><span className="font-bold text-white">{level}</span></div>
+                  <div className="flex justify-between text-sm"><span className="text-red-300">Tonneaux détruits</span><span className="text-white">{barrelsSmashed}</span></div>
+                  <div className="flex justify-between text-sm"><span className="text-red-300">Sauts esquivés</span><span className="text-white">{jumpsDodged}</span></div>
+                  <div className="mt-2 flex justify-between border-t border-red-500/40 pt-2 text-base font-bold sm:text-lg"><span className="text-white">Score final</span><span className="text-yellow-400">{score}</span></div>
+                </div>
+
+                <button onClick={startGame} className="min-h-[44px] flex items-center gap-3 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 px-6 py-3 text-lg font-black text-white shadow-[0_0_30px_rgba(239,68,68,0.5)] transition-all hover:scale-105 hover:from-red-500 sm:px-8 sm:py-4 sm:text-xl">
+                  <RotateCcw className="w-6 h-6" />RÉESSAYER
+                </button>
+              </div>
             </div>
-
-            <button onClick={startGame} className="px-8 py-4 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 text-white font-black text-xl rounded-xl shadow-[0_0_30px_rgba(239,68,68,0.5)] hover:scale-105 transition-all flex items-center gap-3">
-              <RotateCcw className="w-6 h-6" />RÉESSAYER
-            </button>
           </div>
         )}
+        </div>
       </div>
 
-      <div className="w-full max-w-4xl mt-3 bg-slate-900/80 border border-slate-700 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3 shadow-xl">
+      <div className="w-full max-w-4xl shrink-0 mt-1.5 sm:mt-3 bg-slate-900/80 border border-slate-700 rounded-2xl p-2 sm:p-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3 shadow-xl">
         <div className="flex items-center justify-center space-x-2 mx-auto sm:mx-0">
           <button aria-label="Aller à gauche" onTouchStart={() => ts('ArrowLeft')} onTouchEnd={() => te('ArrowLeft')} onMouseDown={() => ts('ArrowLeft')} onMouseUp={() => te('ArrowLeft')} className="w-12 h-12 bg-slate-800 hover:bg-slate-700 active:bg-slate-600 border-2 border-slate-600 rounded-xl flex items-center justify-center shadow-md active:scale-95"><ArrowLeft className="w-7 h-7" /></button>
           <div className="flex flex-col space-y-1.5">
@@ -692,7 +738,7 @@ const App: React.FC = () => {
         </div>
       </div>
 
-      <footer className="mt-2 text-center text-slate-500 text-[10px] tracking-wider">© 2026 La Légende du Gorille. Créé par Geoffroy Streit (Hylst), avec l'aide d'une IA.</footer>
+      <footer className="mt-1 shrink-0 text-center text-slate-500 text-[9px] sm:mt-2 sm:text-[10px] tracking-wider">© 2026 La Légende du Gorille. Créé par Geoffroy Streit (Hylst), avec l'aide d'une IA.</footer>
     </div>
   );
 };
