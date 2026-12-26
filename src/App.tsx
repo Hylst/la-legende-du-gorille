@@ -616,7 +616,7 @@ const App: React.FC = () => {
         <canvas ref={canvasRef} width={CW} height={CH} className="block w-full h-auto aspect-[4/3]" />
 
         {gameState === 'start' && (
-          <div className="fixed inset-0 z-40 overflow-y-auto bg-black/85 p-3 backdrop-blur-sm" style={{ touchAction: 'pan-y' }}>
+          <div className="fixed inset-0 z-40 overflow-y-auto bg-black/85 p-3 backdrop-blur-sm" style={{ touchAction: 'pan-y pinch-zoom' }}>
             <div className="flex min-h-full items-center justify-center">
               <div className="flex w-full max-w-md flex-col items-center rounded-2xl border-2 border-red-600/50 bg-gradient-to-b from-red-950/60 to-black/90 px-4 py-5 text-center shadow-2xl sm:px-6 sm:py-6">
                 <span className="mb-2 text-4xl animate-bounce sm:mb-4 sm:text-6xl">🦍</span>
@@ -643,7 +643,7 @@ const App: React.FC = () => {
         )}
 
         {gameState === 'briefing' && (
-          <div className="fixed inset-0 z-40 overflow-y-auto bg-black/90 p-3 backdrop-blur-sm" style={{ touchAction: 'pan-y' }}>
+          <div className="fixed inset-0 z-40 overflow-y-auto bg-black/90 p-3 backdrop-blur-sm" style={{ touchAction: 'pan-y pinch-zoom' }}>
             <div className="flex min-h-full items-center justify-center">
               <div className="flex w-full max-w-md flex-col items-center rounded-2xl border-2 border-emerald-600/40 bg-gradient-to-b from-slate-900/95 to-black/95 px-4 py-5 text-center sm:px-6 sm:py-6">
                 <div className="mb-2 text-4xl sm:mb-4 sm:text-6xl">{cycle > 0 ? '🔥' : '🦍'}</div>
@@ -669,7 +669,7 @@ const App: React.FC = () => {
         )}
 
         {gameState === 'won' && (
-          <div className="fixed inset-0 z-40 overflow-y-auto bg-black/85 p-3 backdrop-blur-md" style={{ touchAction: 'pan-y' }}>
+          <div className="fixed inset-0 z-40 overflow-y-auto bg-black/85 p-3 backdrop-blur-md" style={{ touchAction: 'pan-y pinch-zoom' }}>
             <div className="flex min-h-full items-center justify-center">
               <div className="flex w-full max-w-sm flex-col items-center rounded-2xl border-2 border-emerald-500/40 bg-black/80 px-4 py-5 text-center sm:px-6 sm:py-6">
                 <span className="mb-2 text-4xl animate-bounce sm:mb-3 sm:text-6xl">👑</span>
@@ -698,7 +698,7 @@ const App: React.FC = () => {
         )}
 
         {gameState === 'lost' && (
-          <div className="fixed inset-0 z-40 overflow-y-auto bg-black/90 p-3 backdrop-blur-md" style={{ touchAction: 'pan-y' }}>
+          <div className="fixed inset-0 z-40 overflow-y-auto bg-black/90 p-3 backdrop-blur-md" style={{ touchAction: 'pan-y pinch-zoom' }}>
             <div className="flex min-h-full items-center justify-center">
               <div className="flex w-full max-w-sm flex-col items-center rounded-2xl border-2 border-red-500/40 bg-black/80 px-4 py-5 text-center sm:px-6 sm:py-6">
                 <span className="mb-2 text-4xl sm:mb-3 sm:text-6xl">💀</span>
