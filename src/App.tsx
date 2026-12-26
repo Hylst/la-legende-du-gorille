@@ -738,7 +738,7 @@ const App: React.FC = () => {
         </div>
       </div>
 
-      <footer className="mt-1 shrink-0 text-center text-slate-500 text-[9px] sm:mt-2 sm:text-[10px] tracking-wider">© 2026 La Légende du Gorille. Créé par Geoffroy Streit (Hylst), avec l'aide d'une IA.</footer>
+      <footer className="mt-1 shrink-0 text-center text-slate-500 text-[9px] sm:mt-2 sm:text-[10px] tracking-wider">© 2026 La Légende du Gorille. Créé par Geoffroy Streit (Hylst), avec l'aide d'une IA. Graphismes générés par IA.</footer>
     </div>
   );
 };
